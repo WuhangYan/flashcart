@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: flashcart
+      POSTGRES_USER: flashcart
+      POSTGRES_PASSWORD: flashcart
+    ports:
+      - "5432:5432"
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"

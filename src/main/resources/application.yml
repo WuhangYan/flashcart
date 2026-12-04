@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: flashcart
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flashcart
+    username: flashcart
+    password: flashcart
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/flashcart
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  port: 8080
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

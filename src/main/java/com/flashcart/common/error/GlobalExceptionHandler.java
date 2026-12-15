@@ -4,7 +4,8 @@ import java.net.URI;
 import java.time.Instant;
 
 import lombok.extern.slf4j.Slf4j;
-
+import org.slf4j.MDC;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;
@@ -74,6 +75,19 @@ public class GlobalExceptionHandler {
         pd.setType(URI.create("https://api.flashcart.com/errors/internal-server-error"));
         pd.setTitle("Internal Server Error");
         pd.setProperty("timestamp", Instant.now().toString());
+        return pd;
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                "Resource was modified concurrently, please retry"
+        );
+        pd.setType(URI.create("https://api.flashcart.com/errors/concurrent-modification"));
+        pd.setTitle("Concurrent Modification");
+        pd.setProperty("timestamp", Instant.now().toString());
+        pd.setProperty("traceId", MDC.get("traceId"));
         return pd;
     }
 }

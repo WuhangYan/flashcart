@@ -5,6 +5,8 @@ spring:
     url: jdbc:postgresql://localhost:5432/flashcart
     username: flashcart
     password: flashcart
+    hikari:
+      maximum-pool-size: 60
   jpa:
     hibernate:
       ddl-auto: update

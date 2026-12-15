@@ -12,11 +12,15 @@ import org.springframework.context.annotation.Configuration;
 import com.flashcart.catalog.Product;
 import com.flashcart.catalog.ProductRepository;
 
+import com.flashcart.order.Inventory;
+import com.flashcart.order.InventoryRepository;
+import java.math.BigDecimal;
+
 @Configuration
 public class DataLoader {
 
     @Bean
-    CommandLineRunner initDatabase(ProductRepository productRepository) {
+    CommandLineRunner initMongoDB(ProductRepository productRepository) {
         return args -> {
             if (productRepository.count() > 0) {
                 return; // Skip if data already exists
@@ -47,6 +51,20 @@ public class DataLoader {
 
             productRepository.saveAll(products);
             System.out.println("✅ Seeded " + products.size() + " products into MongoDB.");
+        };
+    }
+
+    @Bean
+    CommandLineRunner initDataBase(InventoryRepository inventoryRepository) {
+        return args -> {
+            if(inventoryRepository.count() > 0) {
+                return;
+            }
+            if (inventoryRepository.count() == 0) {
+                inventoryRepository.save(Inventory.builder().sku("SKU-1").stock(10).version(0L).build());
+                inventoryRepository.save(Inventory.builder().sku("SKU-2").stock(5).version(0L).build());
+                System.out.println("✅ Seeded inventory data.");
+            }
         };
     }
 }

@@ -24,7 +24,7 @@ public class ProductService {
 
     private final MongoTemplate mongoTemplate;
     private final StringRedisTemplate redisTemplate;
-    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    private final ObjectMapper objectMapper;
 
     private static final String CACHE_KEY_PREFIX = "product:";
     private static final long CACHE_TTL_MINUTES = 30;

@@ -26,7 +26,7 @@ class OrderConcurrencyTest {
     @Test
     void concurrentOrdersShouldNotOversell() throws Exception {
         // Arrange: reset stock to 10 before the race
-        Inventory inv = inventoryRepository.findBySku("SKU-1").orElseThrow();
+        Inventory inv = inventoryRepository.findBySku("SKU-2").orElseThrow();
         inv.setStock(10);
         inventoryRepository.saveAndFlush(inv);
 
@@ -76,9 +76,8 @@ class OrderConcurrencyTest {
         System.out.printf("success=%d business=%d optimistic=%d other=%d stockAfter=%d%n",
                 success, business, optimistic, other, after.getStock());
 
-        assertTrue(after.getStock() >= 0, "Stock must never go negative");
-        assertEquals(10, success + after.getStock(),
-                "Conservation check: success + remaining stock == initial 10");
-        assertEquals(0, other, "No unexpected exceptions");
+        assertTrue(after.getStock() >= 0);
+        assertEquals(10, success + after.getStock());
+        assertEquals(0, other);
     }
 }
